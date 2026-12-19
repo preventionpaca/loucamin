@@ -23,6 +23,11 @@ main{width:min(1180px,92vw);margin:30px auto 45px}
 .content{padding:18px 19px 21px}.content h3{margin:0 0 8px;font-size:1.18rem;color:var(--navy)}
 .content p{margin:0;line-height:1.5;color:#506474;font-size:.94rem}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.actions a{border:1px solid #b7c8d5;border-radius:9px;padding:8px 10px;color:var(--navy);font-size:.82rem;font-weight:800;text-decoration:none}.actions a.primary{background:var(--navy);border-color:var(--navy);color:white}.actions a:hover{border-color:var(--red)}
+.badge{display:inline-block;margin:0 0 9px;padding:4px 10px;border-radius:999px;background:#fff1c2;color:#7a4b00;font-size:.75rem;font-weight:800;letter-spacing:.02em}
+.card.vedette{grid-column:span 2;display:grid;grid-template-columns:1.15fr 1fr}.card.vedette .shot{aspect-ratio:auto;min-height:100%}.card.vedette .shot img{object-position:left top}.card.vedette .content{display:flex;flex-direction:column;justify-content:center;padding:24px 26px}.card.vedette h3{font-size:1.45rem}
+.confidentiel{display:inline-block;margin-top:14px;font-size:.8rem;font-weight:700;color:#7a8a96}
+@media(max-width:900px){.card.vedette{grid-column:span 2;grid-template-columns:1fr}}
+@media(max-width:620px){.card.vedette{grid-column:auto}}
 .shot.logo-shot{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#06325b,#1674a8)}.shot.logo-shot img{width:42%;height:78%;object-fit:contain;filter:drop-shadow(0 8px 18px #0005)}
 footer{background:var(--navy);color:white;padding:13px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
 footer a{color:white;text-decoration:none;font-weight:700}
@@ -100,17 +105,35 @@ textarea{min-height:125px;resize:vertical}
      <div class="shot"><img src="assets/projet-mini-stages-anonymise.jpg" alt="Aperçu anonymisé de l'outil de gestion des mini-stages"></div>
      <div class="content"><h3>Gestion de mini-stages collège–lycée</h3><p>Organisation des inscriptions, conventions, capacités d’accueil, affectations et suivi des mini-stages entre collèges et lycée.</p></div>
    </article>
-   <article class="card" data-order="40">
+   <article class="card vedette" data-order="5">
      <div class="shot"><img src="assets/lou-codi-workshop.jpg" alt="Page d’accueil de Lou Còdi Workshop"></div>
      <div class="content">
+       <span class="badge">Gratuit · à installer sur votre ordinateur</span>
        <h3>Lou Còdi Workshop</h3>
-       <p>Suite bureautique locale pour créer, convertir, organiser et personnaliser des documents PDF et bureautiques, avec des outils de production pensés pour les besoins concrets.</p>
+       <p>Toute la boîte à outils Lou Còdi réunie dans une seule application : PDF Studio, Document Studio, calculateurs pratiques, optimisation de découpe, domotique et automatismes, mémo d’atelier et Code Lab pour s’initier à la programmation. Vos documents restent sur votre ordinateur.</p>
        <div class="actions">
          <a class="primary" href="https://github.com/preventionpaca/pdf-converter-lou-codi">En savoir plus</a>
          <a href="https://github.com/preventionpaca/pdf-converter-lou-codi/releases">Téléchargement</a>
          <a href="confidentialite-lou-codi-workshop.html">Confidentialité</a>
          <a href="conditions-utilisation-lou-codi-workshop.html">Conditions d’utilisation</a>
        </div>
+     </div>
+   </article>
+   <article class="card" data-order="20">
+     <div class="shot"><img src="assets/projet-verif-siret.jpg" alt="Aperçu de l’outil Vérif SIRET"></div>
+     <div class="content">
+       <span class="badge">Gratuit · en ligne</span>
+       <h3>Vérif SIRET — contrôle des entreprises</h3>
+       <p>Glissez un fichier Excel : chaque SIRET est vérifié dans l’annuaire public des entreprises et les entreprises fermées sont colorées. Le fichier reste sur votre ordinateur.</p>
+       <div class="actions"><a class="primary" href="verif-siret.html">Utiliser en ligne</a></div>
+     </div>
+   </article>
+   <article class="card" data-order="30">
+     <div class="shot"><img src="assets/projet-pfmp.svg" alt="Illustration de l’application de suivi des PFMP"></div>
+     <div class="content">
+       <h3>Suivi des PFMP et des stages en entreprise</h3>
+       <p>Planification des périodes de formation en milieu professionnel et des stages, conventions, visites, relation entreprises, ainsi que tout le suivi administratif et pédagogique des élèves et apprentis.</p>
+       <span class="confidentiel">Application interne à l’établissement · accès réservé</span>
      </div>
    </article>
  </section>
