@@ -337,6 +337,7 @@ function LC_resumeStatistiques_(period) {
   const now = new Date();
   return {
     period: range.id,
+    verif_siret: LC_resumeVerifSiret_(events, allEvents),
     licenses: licenses.length,
     active_installations: installations.filter(function(record) {
       return String((record.fields || {}).Statut || '') === 'active';
@@ -360,6 +361,28 @@ function LC_resumeStatistiques_(period) {
     timeline: Object.keys(timeline).sort().map(function(day) { return {day: day, count: timeline[day]}; }),
     recent_licenses: licenses.slice(-25).reverse().map(LC_vueLicence_)
   };
+}
+
+// Compteur anonyme de la page publique loucodi.fr/verif-siret.html :
+// ouvertures (open), vérifications lancées (convert) et taille du fichier par tranche.
+function LC_resumeVerifSiret_(events, allEvents) {
+  function compter(records) {
+    const resultat = {ouvertures: 0, verifications: 0, tailles: {}};
+    records.forEach(function(record) {
+      const fields = record.fields || {};
+      if (String(fields.Module || '') !== 'verif_siret') return;
+      const action = String(fields.Action || '');
+      if (action === 'open') resultat.ouvertures++;
+      if (action !== 'convert') return;
+      resultat.verifications++;
+      let taille = '';
+      try { taille = String((JSON.parse(String(fields.Dimensions || '{}')) || {}).format || ''); } catch (erreur) { taille = ''; }
+      taille = taille || 'non indiquée';
+      resultat.tailles[taille] = (resultat.tailles[taille] || 0) + 1;
+    });
+    return resultat;
+  }
+  return {periode: compter(events), total: compter(allEvents)};
 }
 
 function chargerLicencesEtStatistiques(period) {
